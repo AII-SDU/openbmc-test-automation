@@ -36,6 +36,10 @@ ${OPENBMC_PASSWORD}        ${EMPTY}
 ${OPENBMC_ADMIN_USERNAME}  admin
 ${OPENBMC_ADMIN_PASSWORD}  ${EMPTY}
 
+# SSH shell prompt used by BMC Execute Command. Leave empty to select the
+# default from the login user ("# " for root/sudo, "$ " for other users).
+${BMC_SSH_PROMPT}          ${EMPTY}
+
 # For users privilege admin or sudo.
 ${USER_TYPE}               ${EMPTY}
 

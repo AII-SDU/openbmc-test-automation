@@ -54,6 +54,9 @@ def bmc_execute_command(
     openbmc_password = BuiltIn().get_variable_value(
         "${OPENBMC_PASSWORD}", default=""
     )
+    bmc_ssh_prompt = BuiltIn().get_variable_value(
+        "${BMC_SSH_PROMPT}", default=""
+    )
 
     if not gv.valid_value(openbmc_host):
         return "", "", 1
@@ -64,18 +67,25 @@ def bmc_execute_command(
     if not gv.valid_value(ssh_port):
         return "", "", 1
 
+    openbmc_user_type = os.environ.get(
+        "USER_TYPE", ""
+    ) or BuiltIn().get_variable_value("${USER_TYPE}", default="")
+    if bmc_ssh_prompt in ("", None):
+        bmc_ssh_prompt = (
+            "# "
+            if openbmc_username == "root" or openbmc_user_type == "sudo"
+            else "$ "
+        )
+
     open_connection_args = {
         "host": openbmc_host,
         "alias": "bmc_connection",
         "timeout": "25.0",
-        "prompt": "# ",
+        "prompt": bmc_ssh_prompt,
         "port": ssh_port,
     }
     login_args = {"username": openbmc_username, "password": openbmc_password}
 
-    openbmc_user_type = os.environ.get(
-        "USER_TYPE", ""
-    ) or BuiltIn().get_variable_value("${USER_TYPE}", default="")
     if openbmc_user_type == "sudo":
         cmd_buf = "sudo -i " + cmd_buf
     return grs.execute_ssh_command(
