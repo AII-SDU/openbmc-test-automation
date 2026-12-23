@@ -1,0 +1,6 @@
+--variable OPENBMC_HOST:192.168.63.229
+--variable SYSTEM_ID:system
+--variable MANAGER_ID:bmc
+--variable CHASSIS_ID:SG2042
+--loglevel WARN
+--consolecolors off
